@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایران کهن | Ancient Iran</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181c24;
+      --text: #f3efe6;
+      --muted: #b8b0a2;
+      --gold: #d4a853;
+      --border: rgba(212, 168, 83, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d222d 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 17, 21, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-right: 1rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 3.5rem auto 2.5rem;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #14161b;
+      font-weight: 700;
+      padding: 0.75rem 1.6rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .grid {
+      max-width: 960px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .card h2 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ایران کهن</div>
+    <nav>
+      <a href="#eras">دوران‌ها</a>
+      <a href="#heritage">میراث</a>
+      <a href="#timeline">گاه‌شمار</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>سفر به تاریخ و تمدن ایران کهن</h1>
+      <p>
+        نگاهی کوتاه و یکپارچه به معماری، خط، فرهنگ و دستاوردهای تمدنی فلات ایران از باستان تا امروز.
+      </p>
+      <button class="btn" id="factBtn">یک نکته تاریخی ببین</button>
+      <p id="factBox" style="margin-top: 1rem; color: var(--gold); font-weight: 600;"></p>
+    </section>
+
+    <section class="grid" id="eras">
+      <article class="card">
+        <h2>هخامنشیان</h2>
+        <p>توسعه اداری، راه‌های ارتباطی، منشور حقوق بشر و شکوه معماری تخت‌جمشید و پاسارگاد.</p>
+      </article>
+      <article class="card" id="heritage">
+        <h2>اشکانیان و ساسانیان</h2>
+        <p>تداوم هویت ایرانی، هنر سنگ‌تراشی، شهرسازی و تبادلات گسترده در جاده ابریشم.</p>
+      </article>
+      <article class="card" id="timeline">
+        <h2>میراث ماندگار</h2>
+        <p>قنات‌ها، نوروز، موسیقی سنتی و زبان فارسی که ستون‌های پیوستگی فرهنگی‌اند.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    پروژه ایران کهن — منتشرشده با GitHub Pages
+  </footer>
+
+  <script>
+    const facts = [
+      "قنات‌های ایرانی از کهن‌ترین سامانه‌های مهندسی آب برای انتقال زیرزمینی آب در مناطق خشک هستند.",
+      "تخت‌جمشید با بهره‌گیری از هنرمندان و معماران اقوام گوناگون ساخته شد.",
+      "نوروز به عنوان آیین آغاز سال و همبستگی فرهنگی در فلات ایران ریشه دارد."
+    ];
+    let idx = 0;
+    const btn = document.getElementById("factBtn");
+    const box = document.getElementById("factBox");
+    btn.addEventListener("click", () => {
+      box.textContent = facts[idx % facts.length];
+      idx++;
+    });
+  </script>
+</body>
+</html>
